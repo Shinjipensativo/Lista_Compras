@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lista de Compras</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka+One&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container">
+
+    <header>
+      <div class="header-icon">🛒</div>
+      <h1>Lista de Compras</h1>
+      <p class="subtitulo">Organize suas compras com facilidade</p>
+    </header>
+
+    <!-- Área para adicionar item -->
+    <div class="input-area">
+      <input type="text" id="item-input" placeholder="O que você precisa comprar?">
+      <button id="add-btn">+ Adicionar</button>
+    </div>
+
+    <!-- Barra de progresso -->
+    <div class="progresso-box" id="progresso-box" style="display:none">
+      <div class="progresso-topo">
+        <span id="contador">0 de 0 no carrinho</span>
+        <span id="porcentagem">0%</span>
+      </div>
+      <div class="barra-fundo">
+        <div class="barra-fill" id="barra-fill"></div>
+      </div>
+    </div>
+
+    <!-- Mensagem de lista vazia -->
+    <div class="vazio" id="vazio">
+      <span>🛍️</span>
+      <p>Sua lista está vazia.<br>Adicione o primeiro item!</p>
+    </div>
+
+    <!-- Lista de itens a pegar -->
+    <ul id="lista"></ul>
+
+    <!-- Seção de itens concluídos -->
+    <div id="secao-concluidos" style="display:none">
+      <div class="secao-label">✅ No carrinho</div>
+      <ul id="lista-concluidos"></ul>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

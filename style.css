@@ -1,0 +1,293 @@
+/* ── Variáveis de cor ── */
+:root {
+  --verde:      #4CAF82;
+  --verde-dark: #3a9e6e;
+  --laranja:    #FF7043;
+  --laranja-dark: #e5603a;
+  --fundo:      #f0f7f4;
+  --card:       #ffffff;
+  --texto:      #2d3748;
+  --muted:      #9aa5b4;
+  --linha:      #e8f0ec;
+  --sombra:     rgba(76, 175, 130, 0.15);
+}
+
+/* ── Reset e base ── */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: var(--fundo);
+  min-height: 100vh;
+  padding: 30px 16px 60px;
+  /* Padrão de bolinhas no fundo */
+  background-image: radial-gradient(circle, #c8e6d8 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ── Container principal ── */
+.container {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.header-icon {
+  font-size: 56px;
+  margin-bottom: 10px;
+  display: block;
+  animation: balancar 2.5s ease-in-out infinite;
+}
+
+@keyframes balancar {
+  0%, 100% { transform: rotate(-5deg); }
+  50%       { transform: rotate(5deg); }
+}
+
+h1 {
+  font-family: 'Fredoka One', cursive;
+  font-size: 2.4rem;
+  color: var(--verde-dark);
+  letter-spacing: 0.5px;
+}
+
+.subtitulo {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* ── Input area ── */
+.input-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  background: var(--card);
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px var(--sombra);
+}
+
+#item-input {
+  flex: 1;
+  border: 2px solid var(--linha);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  color: var(--texto);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+#item-input:focus {
+  border-color: var(--verde);
+}
+
+#item-input::placeholder {
+  color: var(--muted);
+}
+
+#add-btn {
+  background: var(--verde);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.1s;
+}
+
+#add-btn:hover {
+  background: var(--verde-dark);
+  transform: translateY(-1px);
+}
+
+#add-btn:active {
+  transform: translateY(1px);
+}
+
+/* ── Progresso ── */
+.progresso-box {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px var(--sombra);
+}
+
+.progresso-topo {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.barra-fundo {
+  background: var(--linha);
+  border-radius: 99px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.barra-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--verde), var(--verde-dark));
+  border-radius: 99px;
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* ── Estado vazio ── */
+.vazio {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--muted);
+}
+
+.vazio span {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.vazio p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── Lista ── */
+#lista,
+#lista-concluidos {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Cada item ── */
+.item {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 3px 12px var(--sombra);
+  /* Animação de entrada */
+  animation: entrar 0.25s ease;
+  border-left: 4px solid var(--verde);
+}
+
+@keyframes entrar {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Checkbox personalizado */
+.item input[type="checkbox"] {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--verde);
+  border-radius: 6px;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.item input[type="checkbox"]:checked {
+  background: var(--verde);
+}
+
+.item input[type="checkbox"]:checked::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 6px;
+  width: 6px;
+  height: 10px;
+  border: 2.5px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* Nome do item */
+.item span {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+/* Item marcado como concluído */
+.item.concluido {
+  border-left-color: var(--muted);
+  opacity: 0.7;
+}
+
+.item.concluido span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* Botão excluir */
+.btn-excluir {
+  background: #fff0f0;
+  border: none;
+  color: var(--laranja);
+  font-size: 16px;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.1s;
+  font-weight: 800;
+}
+
+.btn-excluir:hover {
+  background: var(--laranja);
+  color: white;
+  transform: scale(1.1);
+}
+
+/* ── Seção "No carrinho" ── */
+.secao-label {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 24px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.secao-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--linha);
+}
